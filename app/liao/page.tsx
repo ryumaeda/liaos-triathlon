@@ -33,8 +33,6 @@ import {
   Menubar,
   MenubarMenu,
   MenubarTrigger,
-  MenubarContent,
-  MenubarItem,
 } from "@/components/ui/menubar";
 import { Spinner } from "@/components/ui/spinner";
 import { AnimatedNumber } from "@/components/ui/animated-number";
@@ -1771,11 +1769,6 @@ function DartsForm({
   const first = sorted[0];
   const second = sorted[1];
   const third = sorted[2];
-
-  const firstScore = first?.value ?? 0;
-
-  const secondDiff = second ? second.value - firstScore : 0;
-  const thirdDiff = third ? third.value - firstScore : 0;
 
   const secondLiaos = allFilled && second ? -1500 : 0;
   const thirdLiaos = allFilled && third ? -2500 : 0;
