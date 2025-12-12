@@ -37,6 +37,7 @@ import {
   MenubarItem,
 } from "@/components/ui/menubar";
 import { Spinner } from "@/components/ui/spinner";
+import { AnimatedNumber } from "@/components/ui/animated-number";
 
 type ScoreRow = {
   score: number | null;
@@ -837,7 +838,7 @@ export default function LiaoPage() {
                             <span className="font-medium">{row.name}</span>
                           </div>
                           <span className="font-mono text-sm">
-                            {row.totalScore.toLocaleString()}{" "}
+                            <AnimatedNumber value={row.totalScore} />{" "}
                             <span className="text-xs text-muted-foreground">
                               liaos
                             </span>
@@ -1776,8 +1777,8 @@ function DartsForm({
   const secondDiff = second ? second.value - firstScore : 0;
   const thirdDiff = third ? third.value - firstScore : 0;
 
-  const secondLiaos = allFilled && second ? -1000 - secondDiff * 5 : 0;
-  const thirdLiaos = allFilled && third ? -2000 - thirdDiff * 10 : 0;
+  const secondLiaos = allFilled && second ? -1500 : 0;
+  const thirdLiaos = allFilled && third ? -2500 : 0;
   const firstLiaos = allFilled && first ? -secondLiaos - thirdLiaos : 0;
 
   // プレビュー用：同点チェック
